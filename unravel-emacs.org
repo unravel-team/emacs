@@ -182,6 +182,7 @@
   - [[#the-unravel-langsel-section-for-yaml-and-toml][The =unravel-langs.el= section for YAML and TOML]]
   - [[#the-unravel-langsel-section-for-golang][The =unravel-langs.el= section for Golang]]
   - [[#the-unravel-langsel-section-for-dafny][The =unravel-langs.el= section for Dafny]]
+  - [[#the-unravel-langsel-section-for-quint][The =unravel-langs.el= section for Quint]]
   - [[#finally-we-provide-the-unravel-langsel-module][Finally, we provide the =unravel-langs.el= module]]
 - [[#the-unravel-studyel-module][The =unravel-study.el= module]]
   - [[#the-unravel-studyel-section-for-notes-and-file-naming-denote][The =unravel-study.el= section for notes and file-naming (~denote~)]]
@@ -6002,6 +6003,25 @@ your PATH).
     :config
     (add-to-list 'eglot-server-programs '(dafny-mode . ("dafny" "server"))))
 #+end_src
+** The =unravel-langs.el= section for Quint
+:PROPERTIES:
+:CUSTOM_ID: h:fb068d2e-2f96-4824-9bf7-4580abb4b31d
+:CREATED:  [2026-12-07 Mon 22:09]
+:END:
+
+#+begin_src emacs-lisp :tangle "unravel-modules/unravel-langs.el"
+  ;;;; Configuration for Quint Programming
+
+  (let ((quint-mode-file
+         (expand-file-name
+          "~/src/quint-co/quint/quint.root/editor-plugins/emacs/quint-mode.el")))
+    (when (and (executable-find "quint")
+               (file-readable-p quint-mode-file))
+      (load-file quint-mode-file)
+      (add-to-list 'eglot-server-programs
+                   '(quint-mode . ("quint-language-server" "--stdio")))))
+#+end_src
+
 
 ** Finally, we provide the =unravel-langs.el= module
 :PROPERTIES:

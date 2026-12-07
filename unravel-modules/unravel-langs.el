@@ -483,4 +483,15 @@ NS is the namespace information passed into the function by cider."
   :config
   (add-to-list 'eglot-server-programs '(dafny-mode . ("dafny" "server"))))
 
+;;;; Configuration for Quint Programming
+
+(let ((quint-mode-file
+       (expand-file-name
+        "~/src/quint-co/quint/quint.root/editor-plugins/emacs/quint-mode.el")))
+  (when (and (executable-find "quint")
+             (file-readable-p quint-mode-file))
+    (load-file quint-mode-file)
+    (add-to-list 'eglot-server-programs
+                 '(quint-mode . ("quint-language-server" "--stdio")))))
+
 (provide 'unravel-langs)
